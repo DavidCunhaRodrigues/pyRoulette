@@ -6,7 +6,7 @@ Un petit jeu en terminal, en Python, inspiré du jeu Buckshot Roulette, que j'ai
 
 Je suis retombé sur ce code en refaisant le tour de mes anciens projets en terminal. Je l'ai relu et j'ai trouvé ça sympa de voir d'où je partais : ma façon de découper, de nommer, de gérer les tours et l'affichage n'a plus grand-chose à voir avec ce que je fais aujourd'hui. Ça m'a donné envie de le garder et de le montrer, justement pour voir mon évolution.
 
-Je le mets sur GitHub tel qu'il est. C'est un premier projet de POO : il contient des bugs et tout ne marche pas toujours comme je l'avais voulu. Je préfère le dire clairement plutôt que de faire comme si tout était parfait.
+Je le mets sur GitHub tel qu'il est. C'est un premier projet de POO : il contient des bugs et tout ne marche pas toujours comme je l'avais voulu.
 
 Je compte le reprendre quand j'ai du temps libre, avec le regard que j'ai maintenant en MIAGE : corriger les bugs, mieux organiser le code et rendre le jeu plus agréable à jouer. Et pourquoi pas, plus tard, refaire la même chose avec cette version améliorée, pour améliorer mon amélioration et voir à nouveau ce qui aura changé dans ma manière de faire.
 
@@ -15,12 +15,10 @@ Je compte le reprendre quand j'ai du temps libre, avec le regard que j'ai mainte
 Avant de coder, j'avais écrit une petite présentation du projet, et j'ai vu en la relisant que j'avais vu plus grand que ce que j'ai réellement fait. Je voulais :
 
 - des niveaux avec une difficulté croissante, et des "boss" à affronter
-- 3 points de vie pour chaque camp
 - six bonus : la scie (dégâts doublés sur un tir), les jumelles (voir ce qu'il y a dans le canon), la boisson énergétique (récupérer de la vie), la doudoune bien épaisse (ne subir aucun dégât pendant une action), un biscuit chinois (un effet au hasard, bon ou mauvais) et un sablier (rejouer un tour précédent)
-- une action "se défendre" en plus du tir et des bonus
 - des bonus aussi pour l'ordinateur
 
-Le découpage en classes (`Personnage`, `Canon`, `Bonus`, `Jeu`), je l'avais déjà en tête dès le début et je l'ai gardé. Par contre, j'ai vite vu que j'avais été trop ambitieux pour un premier projet de classes : au final j'ai codé quelque chose de plus simple, avec 3 manches à la place des niveaux et des boss, 3 bonus sur les 6, pas d'action de défense, et des bonus que seul le joueur peut utiliser.
+Le découpage en classes (`Personnage`, `Canon`, `Bonus`, `Jeu`), je l'avais déjà en tête dès le début et je l'ai gardé. Par contre, j'ai vite vu que j'avais été trop ambitieux pour un premier projet de classes : au final j'ai codé quelque chose de plus simple, avec 3 manches à la place des niveaux et des boss, 3 bonus sur les 6 et des bonus que seul le joueur peut utiliser.
 
 Je ne les ai pas oubliées pour autant. Si je reprends le projet, ces idées de départ sont une bonne réserve de choses à ajouter.
 
@@ -74,4 +72,4 @@ Côté code : l'affichage (`print`, `input`) est mélangé avec la logique du je
 
 Si j'ai le temps, j'aimerais aussi en faire une vraie version avec une interface graphique. Ce serait sympa de voir ce que ça donne.
 
-David Cunha Rodrigues, L3 MIAGE à Orléans
+David Cunha Rodrigues.
