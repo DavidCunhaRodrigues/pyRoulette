@@ -1,6 +1,6 @@
 # PyRoulette
 
-Un petit jeu en terminal, en Python, inspiré de Buckshot Roulette, que j'ai fait juste après avoir découvert les classes en cours. Ça se joue dans le terminal : on affronte un adversaire qui joue au hasard, avec un canon rempli de balles réelles et de balles factices.
+Un petit jeu en terminal, en Python, inspiré du jeu Buckshot Roulette, que j'ai fait juste après avoir découvert les classes en cours. Ça se joue dans le terminal : on affronte un adversaire qui joue au hasard, avec un canon rempli de balles réelles et de balles factices.
 
 ## Pourquoi je le poste
 
