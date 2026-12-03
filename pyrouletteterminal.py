@@ -152,7 +152,7 @@ class Jeu:
         for manche in range(1, 4):
             vainqueur_manche = self.jouer_manche(manche)
             if manche < 3:
-                input("Appuyez sur Entrée pour passer à la manche suivante...")
+                pause()
             else:
                 if isinstance(vainqueur_manche, JoueurHumain):
                     print("Le joueur a gagné la partie !")
@@ -169,7 +169,7 @@ class Jeu:
         elif num_manche == 3:
             self.initialiser_manche(4, 6, 1)
 
-        print(f"Manche {num_manche} commence !")
+        separateur(f"MANCHE {num_manche}")
         while self.joueur.est_en_vie() and self.adversaire.est_en_vie() and (self.canon.balles_reelles + self.canon.balles_factices > 0):
             self.gerer_tour_joueur()
             if not self.adversaire.est_en_vie():
@@ -179,20 +179,19 @@ class Jeu:
                 print("L'adversaire a gagné la manche !")
                 return self.adversaire
             if self.adversaire.est_en_vie() and (self.canon.balles_reelles + self.canon.balles_factices > 0):
+                pause()
                 self.gerer_tour_adversaire()
-            input("Appuyez sur Entrée pour le tour suivant...")
+            pause()
 
 
     def gerer_tour_joueur (self):
-        self.canon.afficher_balles_restantes()
-        print(f"Points de vie du joueur : {self.joueur.points_de_vie}")
-        print(f"Points de vie de l'adversaire : {self.adversaire.points_de_vie}")
+        separateur("VOTRE TOUR")
+        afficher_etat(self.joueur, self.adversaire, self.canon)
 
         bonus_aleatoire = random.choice(self.bonus_disponibles)
         print(f"Vous avez obtenu le bonus : {bonus_aleatoire.nom}")
 
-        choix_bonus = input("Choisissez une action (u: Utiliser un bonus, i: Ajouter un bonus à l'inventaire): ")
-
+        choix_bonus = input("Bonus : (u) utiliser maintenant, (i) ranger dans l'inventaire, (a) utiliser un bonus de l'inventaire, Entrée pour ignorer : ")
         if choix_bonus == "u":
             bonus_aleatoire.appliquer(self.joueur)
             print(f"Vous avez utilisé le bonus : {bonus_aleatoire.nom}")
@@ -212,9 +211,8 @@ class Jeu:
             self.canon.tirer_balle(self.adversaire, action, "Le joueur")
 
     def gerer_tour_adversaire(self):
-        self.canon.afficher_balles_restantes()
-        print(f"Points de vie du joueur : {self.joueur.points_de_vie}")
-        print(f"Points de vie de l'adversaire : {self.adversaire.points_de_vie}")
+        separateur("TOUR DE L'ADVERSAIRE")
+        afficher_etat(self.joueur, self.adversaire, self.canon)
         action = self.adversaire.choisir_action()
         print(f"L'adversaire choisit de tirer sur {'vous' if action == 't' else 'lui-même'} !")
 
@@ -234,6 +232,22 @@ class Jeu:
             print("Le joueur a gagné.")
         else:
             print("La partie est terminée sans gagnant clair.")
+
+
+def separateur(titre):
+    """Affiche un en-tête encadré de '=' pour séparer les phases du jeu."""
+    print(f"\n{'=' * 10} {titre} {'=' * 10}")
+
+
+def afficher_etat(joueur, adversaire, canon):
+    """Affiche les points de vie des deux camps et les balles restantes dans le canon."""
+    print(f"Vie : vous {joueur.points_de_vie} | adversaire {adversaire.points_de_vie}")
+    print(f"Canon : {canon.balles_reelles} réelle(s), {canon.balles_factices} factice(s)")
+
+
+def pause():
+    """Attend que le joueur appuie sur Entrée."""
+    input("(Entrée pour continuer)")
 
 if __name__ == "__main__":
     jeu = Jeu()
